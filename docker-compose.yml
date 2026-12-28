@@ -1,0 +1,12 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: raizes
+      POSTGRES_PASSWORD: raizes_local
+      POSTGRES_DB: raizes
+    ports: ["127.0.0.1:5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U raizes"]
+      interval: 3s
+      retries: 20
