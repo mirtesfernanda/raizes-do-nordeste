@@ -1,0 +1,82 @@
+newman
+
+Raízes do Nordeste
+
+→ T01 Login válido
+  POST http://127.0.0.1:8000/auth/login [200 OK, 285B, 213ms]
+  ✓  status 200
+
+→ T02 Login da matriz
+  POST http://127.0.0.1:8000/auth/login [200 OK, 285B, 82ms]
+  ✓  status 200
+
+→ T03 Sem token
+  GET http://127.0.0.1:8000/pedidos [401 Unauthorized, 280B, 13ms]
+  ✓  status 401
+
+→ T04 Perfil sem permissão
+  GET http://127.0.0.1:8000/usuarios [403 Forbidden, 271B, 14ms]
+  ✓  status 403
+
+→ T05 Sem canalPedido
+  POST http://127.0.0.1:8000/pedidos [422 Unprocessable Entity, 320B, 10ms]
+  ✓  status 422
+
+→ T06 Quantidade inválida
+  POST http://127.0.0.1:8000/pedidos [422 Unprocessable Entity, 382B, 9ms]
+  ✓  status 422
+
+→ T07 Produto inexistente
+  POST http://127.0.0.1:8000/pedidos [404 Not Found, 280B, 23ms]
+  ✓  status 404
+
+→ T08 Estoque insuficiente
+  POST http://127.0.0.1:8000/pedidos [409 Conflict, 365B, 20ms]
+  ✓  status 409
+
+→ T09 Pedido aprovado
+  POST http://127.0.0.1:8000/pedidos [201 Created, 629B, 44ms]
+  ✓  status 201
+  ✓  PAGO
+
+→ T10 Pagamento recusado
+  POST http://127.0.0.1:8000/pedidos [201 Created, 637B, 49ms]
+  ✓  status 201
+  ✓  PAGAMENTO_NEGADO
+
+→ T11 Cardápio da unidade
+  GET http://127.0.0.1:8000/unidades/14/cardapio [200 OK, 213B, 13ms]
+  ✓  status 200
+
+→ T12 Filtro por canal
+  GET http://127.0.0.1:8000/pedidos?canalPedido=APP&page=1&limit=10 [200 OK, 463B, 15ms]
+  ✓  status 200
+
+→ T13 Cancelamento
+  POST http://127.0.0.1:8000/pedidos/8/cancelamento [200 OK, 629B, 29ms]
+  ✓  status 200
+  ✓  CANCELADO
+
+→ T14 Auditoria
+  GET http://127.0.0.1:8000/auditoria [200 OK, 635B, 17ms]
+  ✓  status 200
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                14 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                14 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                17 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 895ms                                      │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 3.84kB (approx)                           │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 39ms [min: 9ms, max: 213ms, s.d.: 51ms] │
+└────────────────────────────────────────────────────────────────┘
