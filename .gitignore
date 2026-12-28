@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+*.log
+docs/documento.html
+postman/local.env.json
