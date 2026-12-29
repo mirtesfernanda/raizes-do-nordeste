@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.responses import RedirectResponse
 from fastapi.exceptions import RequestValidationError
 from sqlalchemy.exc import IntegrityError
 from starlette.exceptions import HTTPException
@@ -39,3 +40,8 @@ def validacao(request, e):
 @app.exception_handler(HTTPException)
 def http(request, e):
     return erro(request, e.status_code, "ERRO_HTTP", str(e.detail))
+
+
+@app.get("/", include_in_schema=False)
+def raiz():
+    return RedirectResponse(url="/docs")
